@@ -1,6 +1,6 @@
 ---
 name: commit
-description: "Use when committing: Conventional Commits, pt-BR body."
+description: "Use when committing: follow repository conventions, defaulting to pt-BR unless English predominates."
 license: MIT
 metadata:
   author: LuizzDutra
@@ -50,8 +50,8 @@ Nothing lands until the message and the file list are agreed.
 5. `git log --oneline -10` — judge the convention by the bulk of recent
    history, not by one prefixed commit: a single `feat:` among plain messages
    still means the repo is non-conventional. If it does not follow Conventional
-   Commits, match its existing style (capitalization, language, prefix or no
-   prefix) instead of this spec.
+   Commits, match its existing capitalization and prefix style. In either
+   format, judge language by the descriptions, ignoring types and scopes.
 6. Classify the change, propose the message, and commit after approval. If
    the user said "commit" and the change is unambiguous, skip the approval
    step for the message only — never for the secret check. In a fresh clone,
@@ -73,9 +73,11 @@ Nothing lands until the message and the file list are agreed.
 - **scope**: optional, affected area (e.g. `config`, `skills`)
 - **description**: imperative, lowercase first letter, no trailing period,
   ≤ 72 chars
-- **language**: `description` and `body` in **pt-BR** by default. English only
-  when the user asks for it ("em inglês", "in English"). `type`, `scope` and
-  the `BREAKING CHANGE:` footer stay English either way.
+- **language**: follow the user's explicit language request first. Otherwise,
+  use **English** for both `description` and `body` if a majority of the
+  descriptions reviewed in step 5 are in English. Default to **pt-BR**
+  when history is missing, tied, or unclear. `type`, `scope` and the
+  `BREAKING CHANGE:` footer stay in English.
 - **body**: optional; explain *why*, not *what* — the diff shows the what.
   Wrap at 72 chars. State what the code now guarantees, never the process that
   produced the change ("a revisão apontou três furos", "a primeira tentativa
